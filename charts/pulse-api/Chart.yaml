@@ -1,0 +1,14 @@
+apiVersion: v2
+name: pulse-api
+description: A small Flask web service, deployed with production-style defaults.
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+kubeVersion: ">=1.29.0-0"
+keywords:
+  - api
+  - flask
+  - devops
+home: https://github.com/Umairbhai07/kubernetes-helm-deployment
+sources:
+  - https://github.com/Umairbhai07/kubernetes-helm-deployment
