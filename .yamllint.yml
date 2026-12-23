@@ -1,0 +1,10 @@
+extends: default
+ignore: |
+  charts/*/templates/
+  rendered/
+rules:
+  document-start: disable
+  line-length:
+    max: 140
+  truthy:
+    check-keys: false
