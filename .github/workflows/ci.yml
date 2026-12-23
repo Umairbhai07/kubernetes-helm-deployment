@@ -83,7 +83,15 @@ jobs:
             --namespace pulse-api --reuse-values \
             --set app.greeting="Configuration updated" \
             --wait --timeout 3m
-          curl -fsS http://localhost:8080/ | grep -q "Configuration updated"
+          # The old pod drains for a few seconds, so allow time for traffic to move over.
+          for _ in $(seq 1 15); do
+            if curl -fsS http://localhost:8080/ | grep -q "Configuration updated"; then
+              echo "New configuration is live"; exit 0
+            fi
+            sleep 2
+          done
+          echo "New configuration never went live" >&2
+          exit 1
 
       - name: Debug info on failure
         if: failure()
