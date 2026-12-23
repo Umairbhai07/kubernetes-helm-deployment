@@ -1,0 +1,12 @@
+# Single-node kind cluster for local testing.
+# NodePort 30080 inside the cluster is published on localhost:8080.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: pulse-api
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 8080
+        listenAddress: "127.0.0.1"
+        protocol: TCP

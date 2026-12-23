@@ -1,0 +1,48 @@
+# Example production settings: autoscaling, ingress with TLS, network policy.
+# Replace the image repository and host with your own.
+image:
+  repository: 123456789012.dkr.ecr.us-east-1.amazonaws.com/pulse-api
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+app:
+  environment: production
+  greeting: Running in production
+  logLevel: INFO
+  workers: 2
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 384Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+ingress:
+  enabled: true
+  className: alb
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+  hosts:
+    - host: api.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - hosts: [api.example.com]
+      secretName: pulse-api-tls
+
+networkPolicy:
+  enabled: true
+  extraIngressFrom:
+    # The AWS Load Balancer Controller sends traffic straight to pod IPs,
+    # so allow the VPC range (replace with yours).
+    - ipBlock:
+        cidr: 10.0.0.0/16

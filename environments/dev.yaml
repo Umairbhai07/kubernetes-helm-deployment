@@ -1,0 +1,20 @@
+# Local development on kind: one replica, reachable on http://localhost:8080
+replicaCount: 1
+
+image:
+  repository: pulse-api
+  tag: local
+  pullPolicy: Never  # the image is loaded into kind, not pulled
+
+app:
+  environment: dev
+  greeting: Running on kind
+  logLevel: DEBUG
+  workers: 1
+
+service:
+  type: NodePort
+  nodePort: 30080  # mapped to localhost:8080 by kind/cluster.yaml
+
+podDisruptionBudget:
+  enabled: false
